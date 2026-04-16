@@ -203,54 +203,172 @@ font-size: 0.95rem;
 
 /* Section événements */
 .events {
-background-color: #f9f3e6;
-padding: 2rem;
-border-radius: 8px;
+background: linear-gradient(135deg, #f9f3e6 0%, #e8dcc8 100%);
+padding: 3rem 2rem;
+border-radius: 12px;
 margin-top: 2rem;
+position: relative;
+overflow: hidden;
+}
+
+.events::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="%23d4a373" opacity="0.1"/><circle cx="80" cy="40" r="1.5" fill="%23d4a373" opacity="0.1"/><circle cx="40" cy="80" r="1" fill="%23d4a373" opacity="0.1"/></svg>');
+pointer-events: none;
 }
 
 .events h2 {
 color: #6b4c3b;
 text-align: center;
-margin-bottom: 2rem;
-font-size: 1.8rem;
+margin-bottom: 2.5rem;
+font-size: 2.2rem;
+font-weight: 700;
+position: relative;
+z-index: 1;
+text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .events-grid {
 display: grid;
-grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-gap: 1.5rem;
+grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+gap: 2rem;
+position: relative;
+z-index: 1;
 }
 
 .event-card {
-background-color: white;
-padding: 1.5rem;
-border-radius: 8px;
-box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-transition: box-shadow 0.3s ease, transform 0.3s ease;
-border-left: 4px solid #d4a373;
+background: linear-gradient(145deg, #ffffff 0%, #fefefe 100%);
+padding: 2rem;
+border-radius: 12px;
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+border-left: 6px solid transparent;
+border-image: linear-gradient(180deg, #d4a373 0%, #8b5e48 100%) 1;
+position: relative;
+overflow: hidden;
+}
+
+.event-card::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 4px;
+background: linear-gradient(90deg, #d4a373 0%, #8b5e48 50%, #d4a373 100%);
+transform: scaleX(0);
+transition: transform 0.3s ease;
 }
 
 .event-card:hover {
-box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-transform: translateY(-3px);
+transform: translateY(-8px) scale(1.02);
+box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15), 0 6px 20px rgba(0, 0, 0, 0.1);
+border-image: linear-gradient(180deg, #8b5e48 0%, #d4a373 100%) 1;
+}
+
+.event-card:hover::before {
+transform: scaleX(1);
 }
 
 .event-card h3 {
 color: #6b4c3b;
-margin-bottom: 0.5rem;
-font-size: 1.3rem;
+margin-bottom: 0.75rem;
+font-size: 1.4rem;
+font-weight: 600;
+position: relative;
+z-index: 1;
 }
 
 .event-date {
 color: #8b5e48;
-font-weight: bold;
-margin-bottom: 1rem;
-font-size: 0.95rem;
+font-weight: 600;
+margin-bottom: 1.25rem;
+font-size: 1rem;
+display: flex;
+align-items: center;
+gap: 0.5rem;
+position: relative;
+z-index: 1;
 }
 
 .event-card p {
 color: #666;
+font-size: 1rem;
+line-height: 1.6;
+margin-bottom: 1.5rem;
+position: relative;
+z-index: 1;
+}
+
+.event-card .event-link {
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+color: #d4a373;
+text-decoration: none;
+font-weight: 600;
 font-size: 0.95rem;
-line-height: 1.5;
+transition: all 0.3s ease;
+position: relative;
+z-index: 1;
+}
+
+.event-card .event-link:hover {
+color: #8b5e48;
+transform: translateX(4px);
+}
+
+.event-card .event-link::after {
+content: '→';
+transition: transform 0.3s ease;
+}
+
+.event-card .event-link:hover::after {
+transform: translateX(4px);
+}
+
+/* Animation d'entrée pour les cartes */
+@keyframes fadeInUp {
+from {
+opacity: 0;
+transform: translateY(30px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.event-card:nth-child(1) { animation: fadeInUp 0.6s ease-out; }
+.event-card:nth-child(2) { animation: fadeInUp 0.6s ease-out 0.2s both; }
+.event-card:nth-child(3) { animation: fadeInUp 0.6s ease-out 0.4s both; }
+
+/* Responsive pour événements */
+@media (max-width: 768px) {
+.events {
+padding: 2rem 1rem;
+}
+
+.events h2 {
+font-size: 1.8rem;
+margin-bottom: 2rem;
+}
+
+.events-grid {
+grid-template-columns: 1fr;
+gap: 1.5rem;
+}
+
+.event-card {
+padding: 1.5rem;
+}
+
+.event-card:hover {
+transform: translateY(-4px) scale(1.01);
+}
 }
